@@ -2,7 +2,7 @@
 
 What would a suspicious login page ask you to enter? Before You Tap lets you check the screenshot and form fields without visiting the page.
 
-[Watch the 52-second captioned demo](artifacts/submission/before-you-tap-captioned.mp4) · [Inspect the evidence](evidence/authorized/bundle.json)
+[Watch the 52-second captioned demo](https://raw.githubusercontent.com/Sarvesh5273/before-you-tap/main/artifacts/submission/before-you-tap-captioned.mp4) · [Inspect the evidence](evidence/authorized/bundle.json)
 
 **Try the first two examples below.** In the first, compare the password and one-time code fields with the screenshot. In the second, the missing location check moves ahead of the screenshot. OpenUI composes the view live. The captured facts stay fixed.
 
@@ -96,6 +96,6 @@ npm --prefix app run test:service
 
 Browser tests use controlled fixtures and intercepted/test-gateway model output. They require Playwright Chromium and free default ports `8787`/`3001`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use installed Chrome instead of downloading another browser. Never kill unknown listeners just to make a test pass.
 
-Current verified totals: **25 inspection tests**, **349 spike tests with one intentional authorization-state skip**, **55 app unit tests**, **12 mock-browser tests**, **5 controlled-service browser tests plus 1 cached-restoration test**. Production build passed. Separately, an actual browser proved **one authorized replay + one genuine OpenUI composition** with the real Monid run ID present.
+Current verified totals: **25 inspection tests**, **349 spike tests in a clean checkout**, **55 app unit tests**, **12 mock-browser tests**, **5 controlled-service browser tests plus 1 cached-restoration test**. Production build passed. Separately, an actual browser proved **one authorized replay + one genuine OpenUI composition** with the real Monid run ID present.
 
 The original spike run and recovery were real authorized operations, not local mocks. Actual reported charges across the original batch were **$0.008**. Recovery made **zero** new paid calls.
