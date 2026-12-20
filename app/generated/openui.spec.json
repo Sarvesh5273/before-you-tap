@@ -1,0 +1,236 @@
+{
+  "root": "Investigation",
+  "components": {
+    "Investigation": {
+      "signature": "Investigation(inspectionId: string, composition: \"visual_first\" | \"field_first\" | \"gap_first\" | \"recovery_first\", sections: (EvidenceOverview | ActionBar | EvidenceGaps | CaptureFrame | FieldObservations | LocationEvidence)[])",
+      "description": "Root state-specific investigation. Summary and actions lead; partial promotes gaps; unavailable omits capture, fields, and location entirely."
+    },
+    "EvidenceOverview": {
+      "signature": "EvidenceOverview(inspectionId: string)",
+      "description": "Required concise result heading, source label, request, formatted time, observation count, and anti-cloaking limitation."
+    },
+    "ActionBar": {
+      "signature": "ActionBar(inspectionId: string)",
+      "description": "Required early service-owned next actions. Use immediately after the concise summary, or after EvidenceGaps for partial results."
+    },
+    "EvidenceGaps": {
+      "signature": "EvidenceGaps(inspectionId: string)",
+      "description": "Required for partial evidence. Promotes missing components immediately after the summary and before optional retained evidence."
+    },
+    "CaptureFrame": {
+      "signature": "CaptureFrame(inspectionId: string)",
+      "description": "Optional only when a screenshot was returned or a supplied image format is unsupported. Never use for unavailable results or a missing screenshot."
+    },
+    "FieldObservations": {
+      "signature": "FieldObservations(inspectionId: string)",
+      "description": "Optional for captured or partial responses with DOM extraction. Deterministic field counts and form actions; never use for unavailable results."
+    },
+    "LocationEvidence": {
+      "signature": "LocationEvidence(inspectionId: string)",
+      "description": "Optional only when location evidence exists. Displays reported country, adequacy, and sampled or unconfirmed limitations without inferring an exit."
+    },
+    "PersistedInspection": {
+      "signature": "PersistedInspection(inspectionId: string)",
+      "description": "Host-owned post-stream record disclosure. Its ID comes from the host persisted-inspection Query, never from a new inspection request."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Investigation": {
+        "$ref": "#/$defs/Investigation"
+      },
+      "EvidenceOverview": {
+        "$ref": "#/$defs/EvidenceOverview"
+      },
+      "ActionBar": {
+        "$ref": "#/$defs/ActionBar"
+      },
+      "EvidenceGaps": {
+        "$ref": "#/$defs/EvidenceGaps"
+      },
+      "CaptureFrame": {
+        "$ref": "#/$defs/CaptureFrame"
+      },
+      "FieldObservations": {
+        "$ref": "#/$defs/FieldObservations"
+      },
+      "LocationEvidence": {
+        "$ref": "#/$defs/LocationEvidence"
+      },
+      "PersistedInspection": {
+        "$ref": "#/$defs/PersistedInspection"
+      }
+    },
+    "required": [
+      "Investigation",
+      "EvidenceOverview",
+      "ActionBar",
+      "EvidenceGaps",
+      "CaptureFrame",
+      "FieldObservations",
+      "LocationEvidence",
+      "PersistedInspection"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Investigation": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          },
+          "composition": {
+            "type": "string",
+            "enum": [
+              "visual_first",
+              "field_first",
+              "gap_first",
+              "recovery_first"
+            ]
+          },
+          "sections": {
+            "minItems": 2,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/EvidenceOverview"
+                },
+                {
+                  "$ref": "#/$defs/ActionBar"
+                },
+                {
+                  "$ref": "#/$defs/EvidenceGaps"
+                },
+                {
+                  "$ref": "#/$defs/CaptureFrame"
+                },
+                {
+                  "$ref": "#/$defs/FieldObservations"
+                },
+                {
+                  "$ref": "#/$defs/LocationEvidence"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "inspectionId",
+          "composition",
+          "sections"
+        ],
+        "additionalProperties": false,
+        "description": "Root state-specific investigation. Summary and actions lead; partial promotes gaps; unavailable omits capture, fields, and location entirely."
+      },
+      "EvidenceOverview": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Required concise result heading, source label, request, formatted time, observation count, and anti-cloaking limitation."
+      },
+      "ActionBar": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Required early service-owned next actions. Use immediately after the concise summary, or after EvidenceGaps for partial results."
+      },
+      "EvidenceGaps": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Required for partial evidence. Promotes missing components immediately after the summary and before optional retained evidence."
+      },
+      "CaptureFrame": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Optional only when a screenshot was returned or a supplied image format is unsupported. Never use for unavailable results or a missing screenshot."
+      },
+      "FieldObservations": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Optional for captured or partial responses with DOM extraction. Deterministic field counts and form actions; never use for unavailable results."
+      },
+      "LocationEvidence": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Optional only when location evidence exists. Displays reported country, adequacy, and sampled or unconfirmed limitations without inferring an exit."
+      },
+      "PersistedInspection": {
+        "type": "object",
+        "properties": {
+          "inspectionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inspectionId"
+        ],
+        "additionalProperties": false,
+        "description": "Host-owned post-stream record disclosure. Its ID comes from the host persisted-inspection Query, never from a new inspection request."
+      }
+    }
+  },
+  "promptOptions": {
+    "preamble": "Compose an editorial, state-specific forensic investigation in OpenUI Lang. The host owns every fact and headline and adds the persisted record Query after streaming. Choose a meaningful composition variant, evidence sections, and their order. Never emit factual prose, a URL, a headline, a safety/fraud verdict, score, PersistedInspection, or Query. Use the exact inspection ID. Captured evidence uses visual_first when a screenshot is the best review lead, or field_first when sensitive fields lead. Partial evidence uses gap_first with EvidenceGaps immediately after the summary. Unavailable evidence uses recovery_first with only EvidenceOverview and ActionBar. ActionBar appears next except partial evidence, where EvidenceGaps is between them. Never repeat a section.",
+    "additionalRules": [
+      "For captured evidence, choose visual_first with capture before fields for visual review, or field_first with fields before capture for credential/payment observation review. The variant and section order must agree.",
+      "For captured evidence, include useful CaptureFrame, FieldObservations, and LocationEvidence only when those facts exist.",
+      "For partial evidence, EvidenceGaps is mandatory; include only retained evidence sections and omit missing components.",
+      "For unavailable evidence, CaptureFrame, FieldObservations, LocationEvidence, and EvidenceGaps are forbidden.",
+      "Controlled demonstrations retain their deterministic demonstration label and anti-cloaking limitation."
+    ],
+    "examples": [
+      "root = Investigation(\"inspection_123\", \"gap_first\", [overview, gaps, actions, capture, fields])\noverview = EvidenceOverview(\"inspection_123\")\ngaps = EvidenceGaps(\"inspection_123\")\nactions = ActionBar(\"inspection_123\")\ncapture = CaptureFrame(\"inspection_123\")\nfields = FieldObservations(\"inspection_123\")",
+      "root = Investigation(\"inspection_123\", \"recovery_first\", [overview, actions])\noverview = EvidenceOverview(\"inspection_123\")\nactions = ActionBar(\"inspection_123\")"
+    ]
+  }
+}
