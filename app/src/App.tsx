@@ -23,6 +23,9 @@ import { shareInspectionBrief } from "./lib/share";
 import { WORKFLOW_TIMEOUT_MS } from "../shared/timing";
 import { expandedNextActions, safeOfficialResourceUrl, toCompositionInput, type Inspection } from "../shared/inspection";
 import {
+  ActionBarView,
+  EvidenceGapsView,
+  EvidenceOverviewView,
   DeterministicWorkspace,
   InspectionProvider,
   investigationLibrary,
@@ -396,15 +399,31 @@ function App() {
           <section className="workspace-shell" aria-label="Investigation workspace">
             <div className="workspace-toolbar">
               <div className="workspace-toolbar-meta"><span className="workspace-label">{inspection.isControlledDemo ? "Controlled demonstration" : "Inspection response"}</span><SessionRecents items={recents} onRestore={(id) => { void restoreRecent(id); }} variant="menu" /></div>
-              <div className="workspace-tools"><span className={`composition-origin ${composition ? "composition-origin--generated" : ""}`}>{composition ? <><ShieldCheck size={14} aria-hidden="true" /> OpenUI streamed workspace</> : phase === "composing" ? <><LoaderCircle size={14} className="spin" aria-hidden="true" /> Composing the workspace…</> : <><FileSearch size={14} aria-hidden="true" /> Deterministic evidence view</>}</span><button type="button" className="text-button" onClick={reset}>New inspection <ChevronRight size={15} aria-hidden="true" /></button></div>
+              <div className="workspace-tools"><span className={`composition-origin ${composition && phase !== "composing" ? "composition-origin--generated" : ""}`}>{composition && phase !== "composing" ? <><ShieldCheck size={14} aria-hidden="true" /> OpenUI streamed workspace</> : phase === "composing" ? <><LoaderCircle size={14} className="spin" aria-hidden="true" /> Composing the workspace…</> : <><FileSearch size={14} aria-hidden="true" /> Deterministic evidence view</>}</span><button type="button" className="text-button" onClick={reset}>New inspection <ChevronRight size={15} aria-hidden="true" /></button></div>
             </div>
 
-            {phase === "composing" && <div className="composition-progress" role="status"><LoaderCircle size={17} className="spin" aria-hidden="true" /><div><strong>Evidence received. OpenUI is choosing the workspace layout.</strong><span>The deterministic report below is already available; generation cannot change its facts.</span></div></div>}
             {compositionError && <div className="composition-warning" role="status"><CircleAlert size={19} aria-hidden="true" /><div><strong>Generated layout unavailable</strong><p>{compositionError}</p></div><button type="button" className="button button--secondary" onClick={retryComposition}>Retry OpenUI</button></div>}
             {restoredNotice && <div className="session-restore-note" role="status"><Check size={17} aria-hidden="true" />{restoredNotice}</div>}
 
             <InspectionProvider value={providerValue}>
-              {composition ? <Renderer.Root response={composition} library={investigationLibrary} isStreaming={phase === "composing"} toolProvider={persistedToolProvider} onError={rendererError}><Renderer.Content /><Renderer.QueryLoading><span className="query-loader">Restoring inspection record…</span></Renderer.QueryLoading><OpenUIStreamStatus /></Renderer.Root> : <DeterministicWorkspace {...providerValue} />}
+              {phase === "composing" && (
+                <div className={`generated-workspace pending-workspace generated-workspace--${inspection.status === "partial_evidence" ? "gap_first" : inspection.status === "unavailable" ? "recovery_first" : "pending"}`}>
+                  <div className="generated-section"><EvidenceOverviewView inspection={inspection} /></div>
+                  {inspection.status === "partial_evidence" && <div className="generated-section"><EvidenceGapsView inspection={inspection} /></div>}
+                  <div className="generated-section"><ActionBarView inspection={inspection} onAction={providerValue.onAction} /></div>
+                  <div className="generated-section workspace-skeleton" role="status">
+                    <span>OpenUI is arranging the evidence…</span>
+                    <div aria-hidden="true" />
+                  </div>
+                </div>
+              )}
+              {composition ? (
+                <Renderer.Root response={composition} library={investigationLibrary} isStreaming={phase === "composing"} toolProvider={persistedToolProvider} onError={rendererError}>
+                  {phase !== "composing" && <Renderer.Content />}
+                  {phase !== "composing" && <Renderer.QueryLoading><span className="query-loader">Restoring inspection record…</span></Renderer.QueryLoading>}
+                  <OpenUIStreamStatus />
+                </Renderer.Root>
+              ) : phase !== "composing" && <DeterministicWorkspace {...providerValue} />}
             </InspectionProvider>
           </section>
         )}

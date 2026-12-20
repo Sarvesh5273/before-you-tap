@@ -392,3 +392,25 @@ main { flex: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.workspace-skeleton {
+  border-top: 3px solid var(--ink);
+  padding-top: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.workspace-skeleton > div {
+  margin-top: 18px;
+  height: clamp(220px, 36vh, 420px);
+  background: linear-gradient(#19191118 0 0) 0 0 / 62% 22px,
+    linear-gradient(#19191110 0 0) 0 42px / 100% 12px,
+    linear-gradient(#19191110 0 0) 0 70px / 83% 12px,
+    linear-gradient(#1919110c 0 0) 0 108px / 100% 100%;
+  background-repeat: no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .generated-workspace:not(.pending-workspace) > .generated-section:has(.capture-frame, .field-observations, .location-evidence) {
+    animation: evidence-reveal 220ms ease-out;
+  }
+  @keyframes evidence-reveal { from { transform: translateY(4px); } to { transform: translateY(0); } }
+}
