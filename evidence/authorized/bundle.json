@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "case": "C1-telstra",
+      "fields": [
+        {
+          "category": "password",
+          "formAction": null,
+          "rule": "type=password"
+        },
+        {
+          "category": "otp",
+          "formAction": null,
+          "rule": "name~otp"
+        }
+      ],
+      "location": {
+        "adequate": true,
+        "label": "sampled exit—not same-session confirmation",
+        "level": "sampled",
+        "normalizedCountry": "IN"
+      },
+      "missingComponents": [],
+      "monidRunId": "01MA9Z395GVFFH073RDBY6KAHV",
+      "notes": [
+        "AUTHORIZED MONID REPLAY: existing capture loaded locally; no new remote inspection or charge was created.",
+        "Monid mrscraper /scrape/screenshot run 01MA9Z395GVFFH073RDBY6KAHV; reported render charge 0.001 USD.",
+        "PASS_LIMITED source batch. Sampled exit is not same-session confirmation and does not establish anti-cloaking.",
+        "Anti-cloaking/geo-cloaking resistance is not demonstrated."
+      ],
+      "observedAt": "2026-12-20T14:54:14.966Z",
+      "reportedRenderCharge": "0.001 USD",
+      "requestedUrl": "http://www.telstra-mail-kyc-suite.weebly.com/",
+      "screenshot": {
+        "file": "C1-telstra.png",
+        "mediaType": "image/png",
+        "sha256": "f7bd1ab6a331e6344502a39d0469b68c725bd7e99cd65babfc9f0131528661e7"
+      },
+      "unavailableReason": null
+    },
+    {
+      "case": "C2-ledger",
+      "fields": [],
+      "location": {
+        "adequate": false,
+        "label": "sampled exit—not same-session confirmation",
+        "level": "unconfirmed",
+        "normalizedCountry": null
+      },
+      "missingComponents": [
+        "location"
+      ],
+      "monidRunId": "01MA9Z657KS0DGPCQTC3SA0QYP",
+      "notes": [
+        "AUTHORIZED MONID REPLAY: existing capture loaded locally; no new remote inspection or charge was created.",
+        "Monid mrscraper /scrape/screenshot run 01MA9Z657KS0DGPCQTC3SA0QYP; reported render charge 0.001 USD.",
+        "PASS_LIMITED source batch. Sampled exit is not same-session confirmation and does not establish anti-cloaking.",
+        "Anti-cloaking/geo-cloaking resistance is not demonstrated."
+      ],
+      "observedAt": "2026-12-20T14:55:29.933Z",
+      "reportedRenderCharge": "0.001 USD",
+      "requestedUrl": "https://support-wallet-ledger-live-login-cd-five.vercel.app/ledger%20form/verify.html/",
+      "screenshot": {
+        "file": "C2-ledger.jpg",
+        "mediaType": "image/jpeg",
+        "sha256": "9fd9988bffdad92964743440d66369f24f0f0c41a993adf9bad8a9c90b56391f"
+      },
+      "unavailableReason": null
+    },
+    {
+      "case": "C3-facebook",
+      "fields": [
+        {
+          "category": "password",
+          "formAction": null,
+          "rule": "type=password"
+        }
+      ],
+      "location": {
+        "adequate": true,
+        "label": "sampled exit—not same-session confirmation",
+        "level": "sampled",
+        "normalizedCountry": "IN"
+      },
+      "missingComponents": [],
+      "monidRunId": "01MA9Z8NT2Y6V1VNVGEJCBX10Y",
+      "notes": [
+        "AUTHORIZED MONID REPLAY: existing capture loaded locally; no new remote inspection or charge was created.",
+        "Monid mrscraper /scrape/screenshot run 01MA9Z8NT2Y6V1VNVGEJCBX10Y; reported render charge 0.001 USD.",
+        "PASS_LIMITED source batch. Sampled exit is not same-session confirmation and does not establish anti-cloaking.",
+        "Anti-cloaking/geo-cloaking resistance is not demonstrated."
+      ],
+      "observedAt": "2026-12-20T14:56:55.399Z",
+      "reportedRenderCharge": "0.001 USD",
+      "requestedUrl": "https://facebook-login-center.vercel.app/",
+      "screenshot": {
+        "file": "C3-facebook.jpg",
+        "mediaType": "image/jpeg",
+        "sha256": "2a422bf79f78f113c45a76106b6f8f12929e603cd994fc4ed89666e9efee0b2f"
+      },
+      "unavailableReason": null
+    }
+  ],
+  "decisionOutcome": "PASS_LIMITED",
+  "mode": "authorized_monid_replay",
+  "schemaVersion": 1,
+  "sourceReportSha256": "4ea876c67704f86f15a058f755fd0f180e5236db70d35d5eaddda77046d0d652"
+}

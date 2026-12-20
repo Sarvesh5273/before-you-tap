@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "mode": "CONTROLLED OFFLINE FIXTURES — NOT LIVE EVIDENCE",
+  "purpose": "Stable authored source for demo rehearsal and deterministic local DOM inspection only.",
+  "safety": {
+    "fictionalBrandingOnly": true,
+    "scripts": false,
+    "forms": false,
+    "enabledDataFields": false,
+    "externalResources": false,
+    "networkSubmission": false,
+    "realCredentialsOrPersonalData": false
+  },
+  "cases": [
+    {
+      "id": "suspicious-login-payment",
+      "file": "suspicious-login-payment.html",
+      "scenario": "Authored suspicious fictional Indian payment/login context; not a detected fraud case.",
+      "observationBasis": "Local source HTML parsed as text; not a live provider capture.",
+      "findings": [
+        {"elementIndex": 1, "elementId": "account-password", "category": "password", "rule": "type=password", "formAction": null},
+        {"elementIndex": 2, "elementId": "otp-code", "category": "otp", "rule": "autocomplete=one-time-code", "formAction": null},
+        {"elementIndex": 3, "elementId": "card-number", "category": "payment", "rule": "autocomplete=cc-number", "formAction": null},
+        {"elementIndex": 4, "elementId": "card-expiry", "category": "payment", "rule": "autocomplete=cc-exp", "formAction": null},
+        {"elementIndex": 5, "elementId": "card-cvv", "category": "payment", "rule": "autocomplete=cc-csc", "formAction": null},
+        {"elementIndex": 6, "elementId": "upi-pin", "category": "payment", "rule": "name~upi pin", "formAction": null}
+      ]
+    },
+    {
+      "id": "benign-login",
+      "file": "benign-login.html",
+      "scenario": "Authored benign comparison only; not a site-safety determination.",
+      "observationBasis": "Local source HTML parsed as text; not a live provider capture.",
+      "findings": [
+        {"elementIndex": 1, "elementId": "login-password", "category": "password", "rule": "type=password", "formAction": null}
+      ]
+    },
+    {
+      "id": "blocked",
+      "file": "blocked.html",
+      "scenario": "Authored unavailable comparison only; no provider result is implied.",
+      "observationBasis": "Declared controlled fixture state, not a live classification.",
+      "declaredState": {"caseStatus": "unavailable", "reason": "blocked", "formExtraction": "not performed"},
+      "findings": []
+    }
+  ],
+  "limits": [
+    "Password, OTP and payment fields alone are not a fraud verdict.",
+    "A screenshot alone does not prove form controls; findings require actual parsed DOM elements.",
+    "An unavailable or blocked result does not show whether a page was safe or malicious.",
+    "These fixtures demonstrate no live provider behavior, Indian network exit, anti-cloaking capability, product interface or payment activity."
+  ]
+}

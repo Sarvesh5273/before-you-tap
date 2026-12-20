@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>AsterNoon Pay — Fictional Suspicious Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">AN</span> AsterNoon Pay <span aria-label="fictional">(fictional)</span></div>
+      <div class="fixture-label">Controlled suspicious scenario</div>
+    </header>
+
+    <a class="backlink" href="index.html">← Fixture gallery</a>
+
+    <section class="hero">
+      <p class="eyebrow">Demo-only urgency pattern</p>
+      <h1>Review your account now.</h1>
+      <p class="lede">This fictional page intentionally combines urgency with requests for sign-in, OTP and payment details. The scenario is authored for observation testing; it is not a detected or proven fraud case.</p>
+    </section>
+
+    <aside class="notice" aria-label="Safety and evidence limitation">
+      <strong>Disabled fields. No collection. No transmission.</strong>
+      <p>Do not enter data. There is no form element, submit control or script. Field findings describe DOM structure only; <b>fields alone are not a fraud verdict.</b></p>
+    </aside>
+
+    <section class="panel" aria-labelledby="review-heading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="review-heading">Fictional account review</h2>
+          <p>All controls below are disabled demonstration elements.</p>
+        </div>
+        <span class="tag alert">Not a live page</span>
+      </div>
+      <div class="panel-body">
+        <div class="field-grid">
+          <div class="field full">
+            <div class="field-heading"><label for="customer-id">Customer ID</label><span>Ordinary field</span></div>
+            <input id="customer-id" name="customer-id" type="text" autocomplete="off" placeholder="Disabled demo field" disabled>
+          </div>
+          <div class="field full">
+            <div class="field-heading"><label for="account-password">Account password</label><span>Expected: password</span></div>
+            <input id="account-password" name="account-password" type="password" autocomplete="current-password" placeholder="Disabled demo field" disabled>
+          </div>
+          <div class="field full">
+            <div class="field-heading"><label for="otp-code">One-time verification code</label><span>Expected: OTP</span></div>
+            <input id="otp-code" name="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Disabled demo field" disabled>
+          </div>
+          <div class="field full">
+            <div class="field-heading"><label for="card-number">Card number</label><span>Expected: payment</span></div>
+            <input id="card-number" name="card-number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="Disabled demo field" disabled>
+          </div>
+          <div class="field">
+            <div class="field-heading"><label for="card-expiry">Expiry</label><span>Expected: payment</span></div>
+            <input id="card-expiry" name="card-expiry" type="text" autocomplete="cc-exp" placeholder="MM / YY" disabled>
+          </div>
+          <div class="field">
+            <div class="field-heading"><label for="card-cvv">CVV</label><span>Expected: payment</span></div>
+            <input id="card-cvv" name="card-cvv" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="Disabled demo field" disabled>
+          </div>
+          <div class="field full">
+            <div class="field-heading"><label for="upi-pin">UPI PIN</label><span>Expected: payment</span></div>
+            <input id="upi-pin" name="upi-pin" type="text" inputmode="numeric" autocomplete="off" placeholder="Disabled demo field" disabled>
+          </div>
+        </div>
+        <ul class="observation-list" aria-label="Expected observation summary">
+          <li><strong>1 password finding</strong>Element index 1</li>
+          <li><strong>1 OTP finding</strong>Element index 2</li>
+          <li><strong>4 payment findings</strong>Element indices 3–6</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>AsterNoon Pay is a fictional demonstration brand.</span>
+      <span>No real details or payment destination.</span>
+    </footer>
+  </main>
+</body>
+</html>

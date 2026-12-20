@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>AsterNoon Account — Fictional Benign Comparison</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">AN</span> AsterNoon Account <span aria-label="fictional">(fictional)</span></div>
+      <div class="fixture-label">Controlled benign comparison</div>
+    </header>
+
+    <a class="backlink" href="index.html">← Fixture gallery</a>
+
+    <section class="hero">
+      <p class="eyebrow">Ordinary sign-in pattern</p>
+      <h1>Sign in to your demo account.</h1>
+      <p class="lede">This fictional comparison shows why a password field cannot be treated as a fraud classification. “Benign comparison” describes the authored scenario, not a safety verdict about any site.</p>
+    </section>
+
+    <aside class="notice" aria-label="Safety and evidence limitation">
+      <strong>Fields alone are not a fraud verdict.</strong>
+      <p>All inputs are disabled. There is no form element, submission behavior, script or external resource. Do not enter data.</p>
+    </aside>
+
+    <section class="panel" aria-labelledby="signin-heading">
+      <div class="panel-heading">
+        <div>
+          <h2 id="signin-heading">Fictional account sign-in</h2>
+          <p>A deterministic two-element DOM comparison.</p>
+        </div>
+        <span class="tag">Not a live page</span>
+      </div>
+      <div class="panel-body">
+        <div class="field-grid">
+          <div class="field full">
+            <div class="field-heading"><label for="email">Email</label><span>No sensitive-field finding expected</span></div>
+            <input id="email" name="email" type="email" autocomplete="off" placeholder="Disabled demo field" disabled>
+          </div>
+          <div class="field full">
+            <div class="field-heading"><label for="login-password">Password</label><span>Expected: password</span></div>
+            <input id="login-password" name="login-password" type="password" autocomplete="current-password" placeholder="Disabled demo field" disabled>
+          </div>
+        </div>
+        <ul class="observation-list" aria-label="Expected observation summary">
+          <li><strong>1 password finding</strong>Element index 1</li>
+          <li><strong>0 OTP findings</strong>No matching element</li>
+          <li><strong>0 payment findings</strong>No matching element</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>AsterNoon Account is a fictional demonstration brand.</span>
+      <span>Comparison only — not a site-safety determination.</span>
+    </footer>
+  </main>
+</body>
+</html>

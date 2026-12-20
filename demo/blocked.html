@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Before You Tap — Controlled Blocked Comparison</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">BYT</span> Before You Tap</div>
+      <div class="fixture-label">Controlled unavailable comparison</div>
+    </header>
+
+    <a class="backlink" href="index.html">← Fixture gallery</a>
+
+    <section class="hero">
+      <p class="eyebrow">Declared fixture state</p>
+      <h1>No capture. No invented answer.</h1>
+      <p class="lede">This static comparison represents an unavailable inspection because the declared scenario is blocked. It was not returned by Monid or another provider and does not establish why any real page was unavailable.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="blocked-heading">
+      <div class="blocked-state">
+        <div class="blocked-icon" aria-hidden="true">×</div>
+        <h2 id="blocked-heading">Inspection unavailable</h2>
+        <p>No form controls are present in this source. Expected fixture state: <strong>unavailable / blocked</strong>. Form extraction was not performed. A block or disappearance does not show whether a page was safe or malicious.</p>
+        <span class="code-label">CONTROLLED FIXTURE — NOT LIVE EVIDENCE</span>
+      </div>
+    </section>
+
+    <aside class="notice" aria-label="Evidence limitation">
+      <strong>No fields does not mean safe or malicious.</strong>
+      <p>Keep unavailable distinct from captured evidence. This page has no forms, scripts, submission controls or external resources.</p>
+    </aside>
+
+    <footer class="footer">
+      <span>Offline authored state only.</span>
+      <span>No provider, network or fraud claim.</span>
+    </footer>
+  </main>
+</body>
+</html>
