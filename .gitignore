@@ -1,0 +1,23 @@
+__pycache__/
+artifacts/validation/*/quarantine/
+artifacts/validation/BYT-SPIKE-00-B1.authorization.json
+artifacts/validation/spend-ledger.*
+artifacts/validation/recovery-*/
+artifacts/validation/2026*/
+artifacts/submission/*.webm
+*.pyc
+
+# Local configuration, working notes and private validation outputs
+.env
+.env.*
+!.env.example
+.DS_Store
+.config.kiro
+.kiro/
+tasks.md
+tasks.meta.json
+docs/*.md
+!docs/DEMO_SCRIPT.md
+artifacts/validation/*
+!artifacts/validation/BYT-SPIKE-00-B1.batch.json
+artifacts/submission/contact-sheet.jpg
