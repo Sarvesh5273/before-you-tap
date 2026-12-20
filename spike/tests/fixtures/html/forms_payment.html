@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><title>Pay</title></head>
+<body>
+<form action="/pay">
+  <input name="f1" autocomplete="cc-number">
+  <label for="exp">Expiry (MM/YY)</label>
+  <input id="exp" name="f2">
+  <input name="card_cvv" type="text" maxlength="4">
+  <label>UPI PIN <input type="tel" name="f4"></label>
+  <input name="accountNumber">
+  <label for="ifsc_code">IFSC</label>
+  <select id="ifsc_code" name="f6"><option>SBIN0000001</option></select>
+  <textarea name="ccNum"></textarea>
+</form>
+</body></html>

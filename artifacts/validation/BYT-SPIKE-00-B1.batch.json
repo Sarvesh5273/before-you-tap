@@ -1,0 +1,40 @@
+{
+  "batchName": "BYT-SPIKE-00-B1",
+  "status": "PENDING_OPERATOR_AUTHORIZATION",
+  "authorization": null,
+  "paymentSource": "existing Monid workspace balance only",
+  "operatorReportedBalanceUsd": 1.0,
+  "wrapper": { "method": "POST", "url": "https://api.monid.ai/v1/run" },
+  "provider": "mrscraper",
+  "endpoint": "/scrape/screenshot",
+  "allowedBodyFields": ["url", "screenshot", "geoCode", "proxyCountry", "timeout"],
+  "quote": {
+    "type": "PER_CALL",
+    "amountUsd": 0.001,
+    "source": "Operator-run Monid inspect of mrscraper /scrape/screenshot, reported 2026-12-19",
+    "billingNote": "Operator-reported: non-2xx failed requests are not billed",
+    "recheckRequired": "POST /v1/inspect immediately before each request; refuse if missing or above amountUsd"
+  },
+  "expectedTotalUsd": 0.009,
+  "hardMaximumTotalUsd": 0.02,
+  "noAutoRetry": true,
+  "caseUrlProvenance": {
+    "source": "https://raw.githubusercontent.com/openphish/public_feed/refs/heads/main/feed.txt",
+    "readAt": "2026-12-19T14:45:07Z",
+    "feedCommit": "8290d6901d19",
+    "classification": "feed-reported candidates, not independently verified malicious sites"
+  },
+  "requests": [
+    { "seq": 1, "id": "B1/C1-telstra/lookup-pre",   "role": "lookup-pre",  "body": { "url": "https://ipinfo.io/json", "screenshot": "top",  "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 2, "id": "B1/C1-telstra/render",       "role": "render",      "body": { "url": "http://www.telstra-mail-kyc-suite.weebly.com/", "screenshot": "full", "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 3, "id": "B1/C1-telstra/lookup-post",  "role": "lookup-post", "body": { "url": "https://ipinfo.io/json", "screenshot": "top",  "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 4, "id": "B1/C2-ledger/lookup-pre",    "role": "lookup-pre",  "body": { "url": "https://ipinfo.io/json", "screenshot": "top",  "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 5, "id": "B1/C2-ledger/render",        "role": "render",      "body": { "url": "https://support-wallet-ledger-live-login-cd-five.vercel.app/ledger%20form/verify.html/", "screenshot": "full", "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 6, "id": "B1/C2-ledger/lookup-post",   "role": "lookup-post", "body": { "url": "https://ipinfo.io/json", "screenshot": "top",  "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 7, "id": "B1/C3-facebook/lookup-pre",  "role": "lookup-pre",  "body": { "url": "https://ipinfo.io/json", "screenshot": "top",  "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 8, "id": "B1/C3-facebook/render",      "role": "render",      "body": { "url": "https://facebook-login-center.vercel.app/", "screenshot": "full", "geoCode": "in", "proxyCountry": "in", "timeout": 60 } },
+    { "seq": 9, "id": "B1/C3-facebook/lookup-post", "role": "lookup-post", "body": { "url": "https://ipinfo.io/json", "screenshot": "top",  "geoCode": "in", "proxyCountry": "in", "timeout": 60 } }
+  ],
+  "preserve": ["html", "screenshot", "locationPayload", "timestamps", "responseTypes", "monidRunId", "providerResponse.httpStatus", "price", "cost"],
+  "excluded": ["browserRendering", "maxAge", "maxRetries", "screenshot=true", "second payment provider", "Litescrape", "Tilion", "wallet reserve", "other lookup services", "B1-GEO comparison"]
+}
