@@ -1,0 +1,180 @@
+1
+00:00:00,000 --> 00:00:02,400
+Someone texts you a link.
+
+2
+00:00:02,400 --> 00:00:03,900
+It looks familiar.
+
+3
+00:00:03,900 --> 00:00:05,500
+Everything seems fine.
+
+4
+00:00:05,500 --> 00:00:07,800
+But before you enter your password…
+
+5
+00:00:07,800 --> 00:00:11,100
+wouldn’t you want to know what that page is actually asking for?
+
+6
+00:00:11,100 --> 00:00:13,650
+That’s why I built Before You Tap.
+
+7
+00:00:13,650 --> 00:00:15,650
+It lets you examine a suspicious link
+
+8
+00:00:15,650 --> 00:00:17,800
+without having to open it yourself.
+
+9
+00:00:17,800 --> 00:00:19,400
+Let me show you how it works.
+
+10
+00:00:19,400 --> 00:00:21,550
+Here, I’m reviewing one of three pages
+
+11
+00:00:21,550 --> 00:00:23,300
+we captured earlier through Monid.
+
+12
+00:00:23,300 --> 00:00:26,100
+We used Monid to inspect these pages remotely,
+
+13
+00:00:26,100 --> 00:00:28,600
+collecting screenshots, the underlying HTML,
+
+14
+00:00:28,600 --> 00:00:30,100
+and location evidence.
+
+15
+00:00:30,100 --> 00:00:32,200
+From there, our code looks for things like
+
+16
+00:00:32,200 --> 00:00:34,500
+password fields, verification codes,
+
+17
+00:00:34,500 --> 00:00:36,800
+and requests for payment information.
+
+18
+00:00:36,800 --> 00:00:39,300
+Now, here’s where OpenUI comes in.
+
+19
+00:00:39,300 --> 00:00:41,250
+Usually, you’d get a long explanation
+
+20
+00:00:41,250 --> 00:00:44,200
+that you’d have to read through and interpret yourself.
+
+21
+00:00:44,200 --> 00:00:46,650
+With Before You Tap, OpenUI builds
+
+22
+00:00:46,650 --> 00:00:49,600
+an interactive workspace around the actual evidence.
+
+23
+00:00:49,600 --> 00:00:52,550
+So, on this page, we found a password field
+
+24
+00:00:52,550 --> 00:00:54,900
+and a one-time verification code.
+
+25
+00:00:54,900 --> 00:00:57,200
+I can zoom in, examine the screenshot,
+
+26
+00:00:57,200 --> 00:00:59,150
+and even see where to report it.
+
+27
+00:00:59,150 --> 00:01:01,850
+And if I want to know where these findings came from,
+
+28
+00:01:01,850 --> 00:01:03,700
+I can check the original Monid run,
+
+29
+00:01:03,700 --> 00:01:06,950
+what it cost, and the sampled location evidence.
+
+30
+00:01:06,950 --> 00:01:09,700
+But what if we don’t get the complete picture?
+
+31
+00:01:09,700 --> 00:01:11,000
+Let’s try another link.
+
+32
+00:01:11,000 --> 00:01:13,600
+This time, we’re missing a location check.
+
+33
+00:01:13,600 --> 00:01:15,100
+Now, notice what changed.
+
+34
+00:01:15,100 --> 00:01:17,650
+OpenUI puts that warning right at the top,
+
+35
+00:01:17,650 --> 00:01:20,350
+while keeping the available findings underneath.
+
+36
+00:01:20,350 --> 00:01:22,750
+The interface adapts to the evidence.
+
+37
+00:01:22,750 --> 00:01:25,950
+The facts themselves stay under our application’s control.
+
+38
+00:01:25,950 --> 00:01:27,650
+And even if generation fails,
+
+39
+00:01:27,650 --> 00:01:29,750
+I can still review the evidence.
+
+40
+00:01:29,750 --> 00:01:31,200
+When I share this brief,
+
+41
+00:01:31,200 --> 00:01:33,600
+it also includes what we couldn’t verify.
+
+42
+00:01:33,600 --> 00:01:36,800
+That way, whoever receives it knows exactly what we found
+
+43
+00:01:36,800 --> 00:01:38,850
+and what’s still uncertain.
+
+44
+00:01:38,850 --> 00:01:40,250
+That’s Before You Tap.
+
+45
+00:01:40,250 --> 00:01:41,800
+Don’t tap blind.
+

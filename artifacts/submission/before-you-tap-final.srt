@@ -1,0 +1,76 @@
+1
+00:00:00,000 --> 00:00:02,500
+Someone texts you a login link.
+
+2
+00:00:02,500 --> 00:00:04,450
+Would you tap it?
+
+3
+00:00:04,450 --> 00:00:07,800
+I’d rather see what it asks for first.
+
+4
+00:00:07,800 --> 00:00:10,800
+That’s why I built Before You Tap.
+
+5
+00:00:10,800 --> 00:00:13,000
+Here, I’m reviewing one of three pages
+
+6
+00:00:13,000 --> 00:00:16,000
+captured earlier through Monid.
+
+7
+00:00:16,000 --> 00:00:20,500
+OpenUI puts the screenshot right beside the fields we found.
+
+8
+00:00:20,500 --> 00:00:24,000
+A password… and a one-time code.
+
+9
+00:00:24,000 --> 00:00:26,500
+I can zoom in without opening the link
+
+10
+00:00:26,500 --> 00:00:29,300
+and see where to report it.
+
+11
+00:00:29,300 --> 00:00:32,000
+I can even check the original Monid run
+
+12
+00:00:32,000 --> 00:00:35,000
+and exactly what it cost.
+
+13
+00:00:35,000 --> 00:00:39,000
+Now, watch what happens with the second link.
+
+14
+00:00:39,000 --> 00:00:42,000
+We’re missing a location check.
+
+15
+00:00:42,000 --> 00:00:44,250
+So OpenUI builds a different view,
+
+16
+00:00:44,250 --> 00:00:48,500
+bringing that warning right to the top.
+
+17
+00:00:48,500 --> 00:00:50,500
+And when I share the findings,
+
+18
+00:00:50,500 --> 00:00:53,200
+that missing evidence goes with them.
+
+19
+00:00:53,200 --> 00:00:55,600
+That’s Before You Tap.
+
